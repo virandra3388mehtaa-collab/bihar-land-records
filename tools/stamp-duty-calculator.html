@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>स्टाम्प ड्यूटी व रजिस्ट्रेशन फीस अनुमान (बिहार) | बिहार भूलेख गाइड</title>
+<meta name="description" content="प्रॉपर्टी का मूल्य और लागू दर डालकर स्टाम्प ड्यूटी और रजिस्ट्रेशन फीस का अनुमान लगाएँ। इस टूल में कोई दर पहले से नहीं भरी है — सही दर आधिकारिक पोर्टल से ही लें।">
+<link rel="canonical" href="https://virandra3388mehtaa-collab.github.io/bihar-land-records/tools/stamp-duty-calculator.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="स्टाम्प ड्यूटी व रजिस्ट्रेशन फीस अनुमान (बिहार)">
+<meta property="og:description" content="प्रॉपर्टी का मूल्य और लागू दर डालकर कुल खर्च का अंदाज़ा लगाएँ। दर आधिकारिक पोर्टल से ही लें।">
+<meta property="og:url" content="https://virandra3388mehtaa-collab.github.io/bihar-land-records/tools/stamp-duty-calculator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5170140450848111" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <a href="../index.html" class="brand-name">बिहार भूलेख गाइड</a>
+      <span class="brand-tag">बिहार के ज़मीन के कागज़ — साफ़ हिंदी में</span>
+    </div>
+    <nav class="main-nav" aria-label="मुख्य मेनू">
+      <a href="../index.html">होम</a>
+      <a href="../guides/apna-khata-khata-khesra.html">गाइड</a>
+      <a href="kattha-dhur-converter.html" class="active">टूल्स</a>
+      <a href="../districts/patna.html">जिले</a>
+      <a href="../about-us.html">हमारे बारे में</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="breadcrumb"><a href="../index.html">होम</a> › टूल्स › स्टाम्प ड्यूटी अनुमान</p>
+  <h1>स्टाम्प ड्यूटी व रजिस्ट्रेशन फीस अनुमान</h1>
+  <p class="lead">ज़मीन या मकान खरीदते समय रजिस्ट्री पर स्टाम्प ड्यूटी और रजिस्ट्रेशन फीस लगती है। नीचे प्रॉपर्टी का मूल्य और लागू दर डालें — कुल खर्च का अनुमान मिल जाएगा।</p>
+
+  <div class="warn-box">
+    <h3>सबसे पहले ये पढ़ें — दरें यहाँ पहले से नहीं भरी हैं</h3>
+    <p>दर हर ज़िले/प्रॉपर्टी के हिसाब से बदलती है — सही दर और MVR bhumijankari.bihar.gov.in पर 'View MVR' से देखें। यह टूल सिर्फ़ अनुमान देता है, सरकारी गणना नहीं।</p>
+  </div>
+
+  <div class="tool-box">
+    <h2 style="margin-top:0">अनुमान निकालें</h2>
+    <label for="value">प्रॉपर्टी का मूल्य (₹ में)</label>
+    <input type="number" id="value" min="0" step="any" placeholder="जैसे 1000000">
+    <label for="stampRate">स्टाम्प ड्यूटी दर (%)</label>
+    <input type="number" id="stampRate" min="0" max="100" step="any" placeholder="दर यहाँ डालें">
+    <label for="regRate">रजिस्ट्रेशन फीस दर (%)</label>
+    <input type="number" id="regRate" min="0" max="100" step="any" placeholder="दर यहाँ डालें">
+    <label for="buyerType">खरीदार का प्रकार</label>
+    <select id="buyerType">
+      <option value="male">पुरुष</option>
+      <option value="female">महिला</option>
+      <option value="other">अन्य</option>
+    </select>
+    <p class="note">खरीदार का प्रकार सिर्फ़ आपकी जानकारी के लिए पूछा जाता है — इस टूल में किसी भी प्रकार के लिए कोई अलग दर पहले से नहीं मानी गई है। सही दर आधिकारिक पोर्टल या निबंधन कार्यालय से ही पता करें।</p>
+    <button class="btn" type="button" onclick="calcStampDuty()">अनुमान निकालें</button>
+    <div class="result" id="result" style="display:none"></div>
+  </div>
+
+  <h2 id="mvr">सही दर और MVR कहाँ से देखें</h2>
+  <ol class="steps">
+    <li><strong>MVR देखें:</strong> <a href="https://bhumijankari.bihar.gov.in/" rel="noopener" target="_blank">bhumijankari.bihar.gov.in</a> खोलकर 'View MVR' से अपने इलाके की न्यूनतम मूल्य दर (Minimum Value Rate) देखें — प्रॉपर्टी का मूल्य अक्सर MVR से कम नहीं माना जाता।</li>
+    <li><strong>लागू दर पता करें:</strong> स्टाम्प ड्यूटी और रजिस्ट्रेशन फीस की लागू दर ज़िले और प्रॉपर्टी के प्रकार के हिसाब से बदलती है — निबंधन कार्यालय या आधिकारिक पोर्टल से ही सही दर पता करें।</li>
+    <li><strong>दर डालकर अनुमान निकालें:</strong> ऊपर वाले कैलकुलेटर में वही दर डालें और कुल खर्च का अंदाज़ा लगाएँ।</li>
+  </ol>
+
+  <div class="info-box">
+    <h3>भूमि जानकारी पोर्टल के डेटा के बारे में</h3>
+    <p>भूमि जानकारी (bhumijankari.bihar.gov.in) पोर्टल पर रजिस्टर्ड दस्तावेज़ों का डेटा सिर्फ़ <strong>15 दिसंबर 2024 तक</strong> उपलब्ध है। 16 दिसंबर 2024 के बाद के रजिस्टर्ड दस्तावेज़ eNibandhan पोर्टल (<a href="https://enibandhan.bihar.gov.in/" rel="noopener" target="_blank">enibandhan.bihar.gov.in</a>) पर देखें।</p>
+  </div>
+
+  <h2 id="examples">उदाहरण — हिसाब कैसे लगता है</h2>
+  <p>नीचे के उदाहरण सिर्फ़ समझाने के लिए हैं — इनमें इस्तेमाल दरें उदाहरण की दरें हैं, असली दरें नहीं।</p>
+  <h3>उदाहरण 1: ₹10 लाख की प्रॉपर्टी, स्टाम्प ड्यूटी 5%, रजिस्ट्रेशन फीस 2%</h3>
+  <p>स्टाम्प ड्यूटी = 10,00,000 × 5% = <strong>₹50,000</strong>; रजिस्ट्रेशन फीस = 10,00,000 × 2% = <strong>₹20,000</strong>; कुल = <strong>₹70,000</strong> (मूल्य का 7%)।</p>
+  <h3>उदाहरण 2: ₹25 लाख की प्रॉपर्टी, स्टाम्प ड्यूटी 6%, रजिस्ट्रेशन फीस 2%</h3>
+  <p>स्टाम्प ड्यूटी = 25,00,000 × 6% = <strong>₹1,50,000</strong>; रजिस्ट्रेशन फीस = 25,00,000 × 2% = <strong>₹50,000</strong>; कुल = <strong>₹2,00,000</strong> (मूल्य का 8%)।</p>
+  <p class="note">याद रखें: असली दर इससे अलग हो सकती है। सौदे से पहले लागू दर आधिकारिक पोर्टल या निबंधन कार्यालय से ज़रूर पता करें।</p>
+
+  <h2 id="faq">अक्सर पूछे जाने वाले सवाल</h2>
+  <div class="faq">
+    <details>
+      <summary>स्टाम्प ड्यूटी की दर इस टूल में पहले से क्यों नहीं भरी है?</summary>
+      <p>क्योंकि दर हर ज़िले और प्रॉपर्टी के प्रकार के हिसाब से बदलती है, और समय के साथ बदल सकती है। गलत दर पहले से भर देना गलत अनुमान देगा — इसलिए सही दर आप आधिकारिक पोर्टल से देखकर खुद डालें।</p>
+    </details>
+    <details>
+      <summary>MVR क्या है और कहाँ से देखें?</summary>
+      <p>MVR (Minimum Value Rate) वो न्यूनतम मूल्य दर है जिस पर प्रॉपर्टी का मूल्यांकन होता है। इसे bhumijankari.bihar.gov.in पर 'View MVR' से देखा जा सकता है।</p>
+    </details>
+    <details>
+      <summary>क्या ये टूल सरकारी गणना है?</summary>
+      <p>नहीं — यह टूल सिर्फ़ अनुमान देता है, सरकारी गणना नहीं। असली राशि निबंधन कार्यालय में ही तय होती है।</p>
+    </details>
+    <details>
+      <summary>15 दिसंबर 2024 के बाद की रजिस्ट्री कहाँ देखें?</summary>
+      <p>भूमि जानकारी पोर्टल पर रजिस्टर्ड दस्तावेज़ों का डेटा सिर्फ़ 15 दिसंबर 2024 तक है। उसके बाद के दस्तावेज़ eNibandhan पोर्टल (enibandhan.bihar.gov.in) पर मिलते हैं।</p>
+    </details>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "स्टाम्प ड्यूटी की दर इस टूल में पहले से क्यों नहीं भरी है?", "acceptedAnswer": {"@type": "Answer", "text": "क्योंकि दर हर ज़िले और प्रॉपर्टी के प्रकार के हिसाब से बदलती है, और समय के साथ बदल सकती है। सही दर आधिकारिक पोर्टल से देखकर खुद डालें।"}},
+      {"@type": "Question", "name": "MVR क्या है और कहाँ से देखें?", "acceptedAnswer": {"@type": "Answer", "text": "MVR (Minimum Value Rate) वो न्यूनतम मूल्य दर है जिस पर प्रॉपर्टी का मूल्यांकन होता है। इसे bhumijankari.bihar.gov.in पर 'View MVR' से देखा जा सकता है।"}},
+      {"@type": "Question", "name": "क्या ये टूल सरकारी गणना है?", "acceptedAnswer": {"@type": "Answer", "text": "नहीं — यह टूल सिर्फ़ अनुमान देता है, सरकारी गणना नहीं। असली राशि निबंधन कार्यालय में ही तय होती है।"}},
+      {"@type": "Question", "name": "15 दिसंबर 2024 के बाद की रजिस्ट्री कहाँ देखें?", "acceptedAnswer": {"@type": "Answer", "text": "भूमि जानकारी पोर्टल पर रजिस्टर्ड दस्तावेज़ों का डेटा सिर्फ़ 15 दिसंबर 2024 तक है। उसके बाद के दस्तावेज़ eNibandhan पोर्टल (enibandhan.bihar.gov.in) पर मिलते हैं।"}}
+    ]
+  }
+  </script>
+
+  <h2>आगे पढ़ें</h2>
+  <ul>
+    <li><a href="../guides/lpc-ec-mvr.html">LPC, EC और MVR क्या है — कैसे निकालें</a></li>
+    <li><a href="kattha-dhur-converter.html">कट्ठा–धुर–डेसिमल कन्वर्टर</a></li>
+    <li><a href="plot-area-calculator.html">प्लॉट एरिया कैलकुलेटर</a></li>
+  </ul>
+
+  <p class="updated">Last checked: 11 December 2026. दरें बदल सकती हैं — सही दर और MVR के लिए bhumijankari.bihar.gov.in देखें। यह टूल सिर्फ़ अनुमान देता है, सरकारी गणना नहीं।</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>बिहार भूलेख गाइड</h3>
+        <p>बिहार के ज़मीन के कागज़ों के बारे में देवनागरी हिंदी में साफ़ जानकारी। ये स्वतंत्र साइट है — बिहार सरकार से संबद्ध नहीं है।</p>
+      </div>
+      <div>
+        <h3>लोकप्रिय गाइड</h3>
+        <ul>
+          <li><a href="../guides/apna-khata-khata-khesra.html">अपना खाता देखें</a></li>
+          <li><a href="../guides/jamabandi-raiyat-name.html">जमाबंदी — नाम से</a></li>
+          <li><a href="../guides/bhu-naksha.html">भू-नक्शा</a></li>
+          <li><a href="../guides/dakhil-kharij-apply.html">दाखिल-खारिज</a></li>
+          <li><a href="../guides/special-land-survey.html">विशेष भूमि सर्वेक्षण</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>टूल्स और कानूनी पेज</h3>
+        <ul>
+          <li><a href="kattha-dhur-converter.html">कट्ठा–धुर कन्वर्टर</a></li>
+          <li><a href="stamp-duty-calculator.html">स्टाम्प ड्यूटी अनुमान</a></li>
+          <li><a href="../about-us.html">हमारे बारे में</a></li>
+          <li><a href="../contact-us.html">संपर्क करें</a></li>
+          <li><a href="../privacy-policy.html">गोपनीयता नीति</a></li>
+          <li><a href="../disclaimer.html">अस्वीकरण</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      © 2026 बिहार भूलेख गाइड — स्वतंत्र जानकारी साइट, बिहार सरकार से संबद्ध नहीं। रिकॉर्ड सिर्फ़ सरकारी पोर्टल पर देखें: biharbhumi.bihar.gov.in
+    </div>
+  </div>
+</footer>
+
+<script>
+function fmtRs(n) {
+  return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+}
+function calcStampDuty() {
+  var value = parseFloat(document.getElementById("value").value);
+  var stampRate = parseFloat(document.getElementById("stampRate").value);
+  var regRate = parseFloat(document.getElementById("regRate").value);
+  var box = document.getElementById("result");
+  if (isNaN(value) || value <= 0) {
+    box.style.display = "block";
+    box.innerHTML = "<strong>कृपया प्रॉपर्टी का सही मूल्य (₹ में) डालें।</strong>";
+    return;
+  }
+  if (isNaN(stampRate) || isNaN(regRate) || stampRate < 0 || regRate < 0 || stampRate > 100 || regRate > 100) {
+    box.style.display = "block";
+    box.innerHTML = "<strong>कृपया स्टाम्प ड्यूटी दर और रजिस्ट्रेशन फीस दर दोनों डालें।</strong> सही दर bhumijankari.bihar.gov.in पर 'View MVR' से या निबंधन कार्यालय से पता करें।";
+    return;
+  }
+  var stamp = value * stampRate / 100;
+  var reg = value * regRate / 100;
+  var total = stamp + reg;
+  var totalPct = stampRate + regRate;
+  var html = "<div class='table-wrap'><table><tr><th>मद</th><th>राशि</th></tr>";
+  html += "<tr><td>प्रॉपर्टी का मूल्य</td><td>" + fmtRs(value) + "</td></tr>";
+  html += "<tr><td>स्टाम्प ड्यूटी (" + stampRate + "%)</td><td>" + fmtRs(stamp) + "</td></tr>";
+  html += "<tr><td>रजिस्ट्रेशन फीस (" + regRate + "%)</td><td>" + fmtRs(reg) + "</td></tr>";
+  html += "<tr><td><strong>कुल (स्टाम्प ड्यूटी + रजिस्ट्रेशन फीस)</strong></td><td><strong>" + fmtRs(total) + "</strong></td></tr>";
+  html += "<tr><td>कुल, मूल्य के % में</td><td>" + totalPct.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "%</td></tr>";
+  html += "</table></div>";
+  html += "<p class='note'>यह सिर्फ़ अनुमान है, सरकारी गणना नहीं। सही दर और MVR bhumijankari.bihar.gov.in पर 'View MVR' से देखें।</p>";
+  box.style.display = "block";
+  box.innerHTML = html;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कट्ठा–धुर–डेसिमल कन्वर्टर (बिहार) | बिहार भूलेख गाइड</title>
+<meta name="description" content="बिहार स्टैंडर्ड कट्ठा, धुर, धुरकी, डेसिमल, बीघा, एकड़, वर्ग फुट और वर्ग मीटर कन्वर्टर। एक यूनिट डालें, सारी यूनिट पाएँ — तैयार टेबल और उदाहरण के साथ।">
+<link rel="canonical" href="https://virandra3388mehtaa-collab.github.io/bihar-land-records/tools/kattha-dhur-converter.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="कट्ठा–धुर–डेसिमल कन्वर्टर (बिहार)">
+<meta property="og:description" content="कट्ठा, धुर, डेसिमल, वर्ग फुट, एकड़ और बीघा — एक से दूसरे में बदलें। बिहार स्टैंडर्ड।">
+<meta property="og:url" content="https://virandra3388mehtaa-collab.github.io/bihar-land-records/tools/kattha-dhur-converter.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5170140450848111" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <a href="../index.html" class="brand-name">बिहार भूलेख गाइड</a>
+      <span class="brand-tag">बिहार के ज़मीन के कागज़ — साफ़ हिंदी में</span>
+    </div>
+    <nav class="main-nav" aria-label="मुख्य मेनू">
+      <a href="../index.html">होम</a>
+      <a href="../guides/apna-khata-khata-khesra.html">गाइड</a>
+      <a href="kattha-dhur-converter.html" class="active">टूल्स</a>
+      <a href="../districts/patna.html">जिले</a>
+      <a href="../about-us.html">हमारे बारे में</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="breadcrumb"><a href="../index.html">होम</a> › टूल्स › कट्ठा–धुर कन्वर्टर</p>
+  <h1>कट्ठा–धुर–डेसिमल कन्वर्टर (बिहार)</h1>
+  <p class="lead">बिहार में ज़मीन का रकबा कट्ठा, धुर और डेसिमल में लिखा जाता है, जबकि प्लॉट की नाप अक्सर वर्ग फुट में होती है। नीचे कोई एक यूनिट डालें — बाकी सारी यूनिट अपने-आप दिख जाएँगी।</p>
+
+  <div class="tool-box">
+    <h2 style="margin-top:0">कन्वर्टर</h2>
+    <label for="amount">रकबा (संख्या)</label>
+    <input type="number" id="amount" min="0" step="any" placeholder="जैसे 2.5">
+    <label for="fromUnit">किस यूनिट में है</label>
+    <select id="fromUnit">
+      <option value="kattha">कट्ठा</option>
+      <option value="dhur">धुर</option>
+      <option value="dhurki">धुरकी</option>
+      <option value="decimal">डेसिमल</option>
+      <option value="bigha">बीघा</option>
+      <option value="sqft">वर्ग फुट (sq ft)</option>
+      <option value="sqm">वर्ग मीटर (sq m)</option>
+      <option value="acre">एकड़</option>
+    </select>
+    <button class="btn" type="button" onclick="convertArea()">बदलें</button>
+    <div class="result" id="result" style="display:none"></div>
+  </div>
+
+  <div class="info-box">
+    <h3>बिहार स्टैंडर्ड — एक यूनिट बराबर कितना</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>1 यूनिट</th><th>बराबर</th></tr>
+      <tr><td>1 कट्ठा</td><td>20 धुर = 1,361.25 वर्ग फुट = 3.125 डेसिमल</td></tr>
+      <tr><td>1 धुर</td><td>20 धुरकी = 68.06 वर्ग फुट</td></tr>
+      <tr><td>1 धुरकी</td><td>3.403 वर्ग फुट</td></tr>
+      <tr><td>1 डेसिमल</td><td>435.6 वर्ग फुट</td></tr>
+      <tr><td>1 बीघा</td><td>20 कट्ठा = 27,225 वर्ग फुट</td></tr>
+      <tr><td>1 एकड़</td><td>100 डेसिमल = 43,560 वर्ग फुट = 32 कट्ठा</td></tr>
+      <tr><td>1 वर्ग मीटर</td><td>10.7639 वर्ग फुट</td></tr>
+    </table>
+    </div>
+    <p class="note">नोट: 20 धुर को 68.06 वर्ग फुट से गुणा करने पर 1,361.2 वर्ग फुट आता है, जबकि 1 कट्ठा का मान 1,361.25 वर्ग फुट है — ये छोटा अंतर दशमलव के राउंडिंग का है। सरकारी कागज़ पर लिखा रकबा ही सही माना जाता है।</p>
+  </div>
+
+  <div class="warn-box">
+    <h3>ध्यान दें</h3>
+    <p>बिहार के कुछ इलाकों में local नाप अलग हो सकती है — रजिस्ट्री (केवाला) और जमाबंदी में लिखा एरिया ही अंतिम माने।</p>
+  </div>
+
+  <h2 id="ready">तैयार टेबल — कट्ठा से वर्ग फुट और डेसिमल</h2>
+  <div class="table-wrap">
+  <table>
+    <tr><th>कट्ठा</th><th>वर्ग फुट</th><th>डेसिमल</th></tr>
+    <tr><td>1</td><td>1,361.25</td><td>3.125</td></tr>
+    <tr><td>1.5</td><td>2,041.88</td><td>4.69</td></tr>
+    <tr><td>2</td><td>2,722.50</td><td>6.25</td></tr>
+    <tr><td>3</td><td>4,083.75</td><td>9.38</td></tr>
+    <tr><td>5</td><td>6,806.25</td><td>15.63</td></tr>
+    <tr><td>10</td><td>13,612.50</td><td>31.25</td></tr>
+  </table>
+  </div>
+
+  <h2>तैयार टेबल — धुर से वर्ग फुट और कट्ठा</h2>
+  <div class="table-wrap">
+  <table>
+    <tr><th>धुर</th><th>वर्ग फुट</th><th>कट्ठा</th></tr>
+    <tr><td>1</td><td>68.06</td><td>0.05</td></tr>
+    <tr><td>5</td><td>340.30</td><td>0.25</td></tr>
+    <tr><td>10</td><td>680.60</td><td>0.50</td></tr>
+    <tr><td>15</td><td>1,020.90</td><td>0.75</td></tr>
+    <tr><td>20</td><td>1,361.20</td><td>1</td></tr>
+  </table>
+  </div>
+
+  <h2 id="examples">उदाहरण — हिसाब कैसे लगता है</h2>
+  <h3>उदाहरण 1: 2 कट्ठा 5 धुर कितना होता है?</h3>
+  <p>2 कट्ठा = 2 × 1,361.25 = 2,722.50 वर्ग फुट; 5 धुर = 5 × 68.06 = 340.30 वर्ग फुट। कुल = <strong>3,062.80 वर्ग फुट</strong> = 3,062.80 ÷ 435.6 = <strong>7.03 डेसिमल</strong> = 2.25 कट्ठा।</p>
+  <h3>उदाहरण 2: 30 × 40 फुट का प्लॉट</h3>
+  <p>एरिया = 30 × 40 = <strong>1,200 वर्ग फुट</strong> = 1,200 ÷ 435.6 = <strong>2.75 डेसिमल</strong> = 1,200 ÷ 1,361.25 = <strong>0.88 कट्ठा</strong>।</p>
+  <h3>उदाहरण 3: 8 डेसिमल कितना होता है?</h3>
+  <p>8 डेसिमल = 8 × 435.6 = <strong>3,484.80 वर्ग फुट</strong> = 8 ÷ 3.125 = <strong>2.56 कट्ठा</strong> = 8 × 20 ÷ 20 — यानी 160 धुर (क्योंकि 1 डेसिमल = 6.4 धुर)।</p>
+
+  <h2 id="faq">अक्सर पूछे जाने वाले सवाल</h2>
+  <div class="faq">
+    <details>
+      <summary>बिहार में 1 कट्ठा कितने वर्ग फुट का होता है?</summary>
+      <p>1 कट्ठा = 1,361.25 वर्ग फुट = 3.125 डेसिमल = 20 धुर।</p>
+    </details>
+    <details>
+      <summary>1 धुर कितने वर्ग फुट का होता है?</summary>
+      <p>1 धुर = 68.06 वर्ग फुट = 20 धुरकी।</p>
+    </details>
+    <details>
+      <summary>जमाबंदी में रकबा डेसिमल में लिखा है — कट्ठा में कैसे बदलें?</summary>
+      <p>डेसिमल को 3.125 से भाग दें — वही कट्ठा होगा। जैसे 8 डेसिमल ÷ 3.125 = 2.56 कट्ठा। ऊपर कन्वर्टर से भी बदल सकते हैं।</p>
+    </details>
+    <details>
+      <summary>क्या कट्ठा पूरे बिहार में एक ही साइज़ का होता है?</summary>
+      <p>ऊपर दिया गया स्टैंडर्ड बिहार में आम तौर पर इस्तेमाल होता है, लेकिन कुछ इलाकों में local नाप अलग हो सकती है — रजिस्ट्री (केवाला) और जमाबंदी में लिखा एरिया ही अंतिम माना जाता है।</p>
+    </details>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "बिहार में 1 कट्ठा कितने वर्ग फुट का होता है?", "acceptedAnswer": {"@type": "Answer", "text": "1 कट्ठा = 1,361.25 वर्ग फुट = 3.125 डेसिमल = 20 धुर।"}},
+      {"@type": "Question", "name": "1 धुर कितने वर्ग फुट का होता है?", "acceptedAnswer": {"@type": "Answer", "text": "1 धुर = 68.06 वर्ग फुट = 20 धुरकी।"}},
+      {"@type": "Question", "name": "जमाबंदी में रकबा डेसिमल में लिखा है — कट्ठा में कैसे बदलें?", "acceptedAnswer": {"@type": "Answer", "text": "डेसिमल को 3.125 से भाग दें — वही कट्ठा होगा। जैसे 8 डेसिमल = 2.56 कट्ठा।"}},
+      {"@type": "Question", "name": "क्या कट्ठा पूरे बिहार में एक ही साइज़ का होता है?", "acceptedAnswer": {"@type": "Answer", "text": "ऊपर दिया गया स्टैंडर्ड बिहार में आम तौर पर इस्तेमाल होता है, लेकिन कुछ इलाकों में local नाप अलग हो सकती है — रजिस्ट्री और जमाबंदी में लिखा एरिया ही अंतिम माना जाता है।"}}
+    ]
+  }
+  </script>
+
+  <h2>आगे पढ़ें</h2>
+  <ul>
+    <li><a href="plot-area-calculator.html">प्लॉट एरिया कैलकुलेटर</a></li>
+    <li><a href="../guides/khatiyan-kaise-padhe.html">खतियान कैसे पढ़ें — रकबा (डेसिमल) समझें</a></li>
+    <li><a href="../guides/apna-khata-khata-khesra.html">अपना खाता देखें — खाता / खेसरा नंबर से</a></li>
+  </ul>
+
+  <p class="updated">Last checked: 11 December 2026. कन्वर्ज़न मान बिहार स्टैंडर्ड (1 कट्ठा = 1,361.25 वर्ग फुट = 3.125 डेसिमल) पर आधारित हैं। रजिस्ट्री और जमाबंदी में लिखा एरिया ही अंतिम माना जाता है।</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>बिहार भूलेख गाइड</h3>
+        <p>बिहार के ज़मीन के कागज़ों के बारे में देवनागरी हिंदी में साफ़ जानकारी। ये स्वतंत्र साइट है — बिहार सरकार से संबद्ध नहीं है।</p>
+      </div>
+      <div>
+        <h3>लोकप्रिय गाइड</h3>
+        <ul>
+          <li><a href="../guides/apna-khata-khata-khesra.html">अपना खाता देखें</a></li>
+          <li><a href="../guides/jamabandi-raiyat-name.html">जमाबंदी — नाम से</a></li>
+          <li><a href="../guides/bhu-naksha.html">भू-नक्शा</a></li>
+          <li><a href="../guides/dakhil-kharij-apply.html">दाखिल-खारिज</a></li>
+          <li><a href="../guides/special-land-survey.html">विशेष भूमि सर्वेक्षण</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>टूल्स और कानूनी पेज</h3>
+        <ul>
+          <li><a href="kattha-dhur-converter.html">कट्ठा–धुर कन्वर्टर</a></li>
+          <li><a href="stamp-duty-calculator.html">स्टाम्प ड्यूटी अनुमान</a></li>
+          <li><a href="../about-us.html">हमारे बारे में</a></li>
+          <li><a href="../contact-us.html">संपर्क करें</a></li>
+          <li><a href="../privacy-policy.html">गोपनीयता नीति</a></li>
+          <li><a href="../disclaimer.html">अस्वीकरण</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      © 2026 बिहार भूलेख गाइड — स्वतंत्र जानकारी साइट, बिहार सरकार से संबद्ध नहीं। रिकॉर्ड सिर्फ़ सरकारी पोर्टल पर देखें: biharbhumi.bihar.gov.in
+    </div>
+  </div>
+</footer>
+
+<script>
+var FACTORS = { dhurki: 3.403, dhur: 68.06, kattha: 1361.25, bigha: 27225, decimal: 435.6, sqft: 1, sqm: 10.7639, acre: 43560 };
+var LABELS = { dhurki: "धुरकी", dhur: "धुर", kattha: "कट्ठा", bigha: "बीघा", decimal: "डेसिमल", sqft: "वर्ग फुट", sqm: "वर्ग मीटर", acre: "एकड़" };
+var ORDER = ["kattha", "dhur", "dhurki", "decimal", "bigha", "acre", "sqft", "sqm"];
+function fmt(n) {
+  return n.toLocaleString("en-IN", { maximumFractionDigits: 4 });
+}
+function convertArea() {
+  var val = parseFloat(document.getElementById("amount").value);
+  var from = document.getElementById("fromUnit").value;
+  var box = document.getElementById("result");
+  if (isNaN(val) || val < 0) {
+    box.style.display = "block";
+    box.innerHTML = "<strong>कृपया सही संख्या डालें।</strong>";
+    return;
+  }
+  var sqft = val * FACTORS[from];
+  var html = "<p><strong>" + fmt(val) + " " + LABELS[from] + "</strong> = " + fmt(sqft) + " वर्ग फुट</p>";
+  html += "<div class='table-wrap'><table><tr><th>यूनिट</th><th>रकबा</th></tr>";
+  ORDER.forEach(function (u) {
+    html += "<tr><td>" + LABELS[u] + "</td><td>" + fmt(sqft / FACTORS[u]) + "</td></tr>";
+  });
+  html += "</table></div>";
+  html += "<p class='note'>राउंडिंग के कारण अंतिम अंकों में छोटा अंतर हो सकता है। रजिस्ट्री (केवाला) और जमाबंदी में लिखा एरिया ही अंतिम माना जाता है।</p>";
+  box.style.display = "block";
+  box.innerHTML = html;
+}
+</script>
+</body>
+</html>

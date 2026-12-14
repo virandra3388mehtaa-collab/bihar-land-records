@@ -1,0 +1,4 @@
+# robots.txt — बिहार भूलेख गाइड
+User-agent: *
+Allow: /
+Sitemap: https://virandra3388mehtaa-collab.github.io/bihar-land-records/sitemap.xml
